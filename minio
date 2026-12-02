@@ -45,6 +45,8 @@ server{
 server{
 	listen 80;
 	server_name nextcloud.home;
+	client_max_body_size 512M;
+
 	location / {
 		proxy_pass http://nextcloud_local;
 		proxy_http_version 1.1;
