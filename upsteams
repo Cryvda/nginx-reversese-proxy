@@ -1,0 +1,16 @@
+upstream minio_local{
+	server 10.10.0.15:32001;
+}
+
+upstream docker_local{
+	server 10.10.0.16:9000;
+}
+
+upstream nextcloud_local{
+	server 10.10.0.16:8081;
+	keepalive 32;
+}
+
+include /etc/nginx/sites-available/docker;
+include /etc/nginx/sites-available/minio;
+include /etc/nginx/sites-available/nextcloud;
